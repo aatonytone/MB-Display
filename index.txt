@@ -1,0 +1,52 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machine Build - Live Display</title>
+    <style>
+        /* Removes margins and makes the presentation fill the entire screen */
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            background-color: #000000;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <iframe id="slideFrame" src="" allowfullscreen="true"></iframe>
+
+    <script>
+        // 1. Clean Google Slides "Publish to web" URL only
+        const baseUrl = "https://docs.google.com/presentation/d/e/2PACX-1vRnHQ7VW33Sp214d_Da3vIuIQhY4nCDFDnOwQ7PDl9YXGFDDI1NuOsKhNaywfbhi2DxQe-cGA7dw0fY/pubembed?start=true&loop=true&delayms=10000";
+
+        // 2. Set your refresh rate in seconds (e.g., 60 = 1 minute)
+        const refreshSeconds = 600;
+
+        // Hides the bottom Google Slides control bar
+        const cleanParams = "rm=minimal";
+
+        const iframe = document.getElementById("slideFrame");
+
+        function loadFreshSlides() {
+            // Appends clean view parameters and a unique timestamp to bypass caching
+            const separator = baseUrl.includes("?") ? "&" : "?";
+            iframe.src = `${baseUrl}${separator}${cleanParams}&t=${new Date().getTime()}`;
+        }
+
+        // Load immediately on open, then refresh on the set interval
+        loadFreshSlides();
+        setInterval(loadFreshSlides, refreshSeconds * 1000);
+    </script>
+
+</body>
+</html>
